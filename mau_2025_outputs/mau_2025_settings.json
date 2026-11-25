@@ -1,0 +1,43 @@
+{
+  "before_dates_end_exclusive": [
+    "2024-12-15",
+    "2025-01-01"
+  ],
+  "after_dates_end_exclusive": [
+    "2025-12-15",
+    "2026-01-01"
+  ],
+  "forest_mask_dates_end_exclusive": [
+    "2024-01-01",
+    "2025-01-01"
+  ],
+  "sentinel_collection": "COPERNICUS/S2_SR_HARMONIZED",
+  "cloud_collection": "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED",
+  "hansen_grid": {
+    "type": "Projection",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.00025,
+      0,
+      -180,
+      0,
+      -0.00025,
+      80
+    ]
+  },
+  "predictors": [
+    "NDVI_2024",
+    "NDVI_2025",
+    "NDMI_2024",
+    "NDMI_2025",
+    "NIR_change",
+    "SWIR2_change"
+  ],
+  "target": "1=lossyear 25; 0=any other valid lossyear; earlier loss years included",
+  "clear_score": 0.6,
+  "minimum_observed_fraction": 0.95,
+  "minimum_days": 2,
+  "tree_probability": 0.6,
+  "tree_fraction": 0.6,
+  "eligible_coverage_percent": 12.704599971779315
+}

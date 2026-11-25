@@ -1,0 +1,8 @@
+earthengine-api 
+geemap 
+pandas 
+numpy
+ipywidgets
+ipyleaflet
+jupyterlab_widgets
+folium
