@@ -6,3 +6,4 @@ ipywidgets
 ipyleaflet
 jupyterlab_widgets
 folium
+seaborn
