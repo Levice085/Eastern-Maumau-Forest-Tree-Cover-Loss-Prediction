@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "earthengine-api>=1.7.53",
+    "fastapi[standard]>=0.165.1",
     "folium>=1.0.0",
     "geemap>=0.39.0",
     "ipyleaflet>=0.20.0",
@@ -16,6 +17,7 @@ dependencies = [
     "jupyterlab-widgets>=3.0.17",
     "numpy>=2.5.5",
     "pandas>=3.1.1",
+    "pytest>=9.2.0",
     "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
 ]
