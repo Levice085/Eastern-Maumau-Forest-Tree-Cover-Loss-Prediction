@@ -88,14 +88,6 @@ def test_results(data):
 
 def main():
     st.set_page_config(page_title="Mau Forest | Tree-cover loss", page_icon="🌿", layout="wide")
-    st.markdown("""
-        <style>
-        .stApp {background: #f7f8f4;}
-        h1, h2, h3 {color: #163d32;}
-        [data-testid="stMetric"] {background: white; padding: 16px; border-radius: 12px;}
-        [data-testid="stSidebar"] {background: #eaf0e9;}
-        </style>
-    """, unsafe_allow_html=True)
     st.caption("KENYA · EASTERN MAU STUDY AREA · 2025")
     st.title("Tree-cover loss, location by location")
     st.write("Explore model predictions and reference labels at the project's sampled ground cells.")
