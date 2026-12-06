@@ -159,6 +159,134 @@ The terminal displays the test results and details of any failures.
 
 ## 4. API usage
 
+Start the API using the command in section 3.3, then open
+http://127.0.0.1:8000/docs.
+
+Expand `POST /predict`, click **Try it out**, paste a request below,
+and click **Execute**.
+
+### Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Returns the application description and label meanings. |
+| GET | `/health` | Returns `{"status": "ok"}` when the application is running. |
+| POST | `/predict` | Accepts observations and returns model predictions. |
+
+### Request and response format
+
+A prediction request contains a `records` list. Each observation must
+contain the six numeric predictors.
+
+The response contains:
+
+- `predictions`: predicted labels in the same order as the input records.
+- `count`: number of observations processed.
+
+Label `0` means predicted no tree-cover loss, and label `1` means
+predicted tree-cover loss in 2025.
+
+### Valid example 1
+
+Request:
+
+```json
+{
+  "records": [
+    {
+      "NDVI_2024": 0.3283264,
+      "NDVI_2025": 0.49705863,
+      "NDMI_2024": 0.26934364,
+      "NDMI_2025": 0.20989493,
+      "NIR_change": -0.057863146,
+      "SWIR2_change": -0.017960086
+    }
+  ]
+}
+```
+
+Recorded response — HTTP 200:
+
+```json
+{"predictions": [0], "count": 1}
+```
+
+### Valid example 2
+
+Request:
+
+```json
+{
+  "records": [
+    {
+      "NDVI_2024": 0.55585736,
+      "NDVI_2025": 0.40035802,
+      "NDMI_2024": 0.27646115,
+      "NDMI_2025": -0.11172022,
+      "NIR_change": -0.113526225,
+      "SWIR2_change": 0.054519266
+    }
+  ]
+}
+```
+
+Recorded response — HTTP 200:
+
+```json
+{"predictions": [1], "count": 1}
+```
+
+### Valid example 3
+
+Request:
+
+```json
+{
+  "records": [
+    {
+      "NDVI_2024": 0.520861,
+      "NDVI_2025": 0.7344431,
+      "NDMI_2024": 0.30032554,
+      "NDMI_2025": 0.17443089,
+      "NIR_change": -0.054868206,
+      "SWIR2_change": -0.0015711933
+    }
+  ]
+}
+```
+
+Recorded response — HTTP 200:
+
+```json
+{"predictions": [0], "count": 1}
+```
+
+### Invalid example: missing predictor
+
+This request omits `NDVI_2024`:
+
+```json
+{
+  "records": [
+    {
+      "NDVI_2025": 0.49705863,
+      "NDMI_2024": 0.26934364,
+      "NDMI_2025": 0.20989493,
+      "NIR_change": -0.057863146,
+      "SWIR2_change": -0.017960086
+    }
+  ]
+}
+```
+
+Recorded response — HTTP 422:
+
+```json
+{
+  "detail": "Observation 1: missing features ['NDVI_2024']; unexpected features []."
+}
+```
+
 ## 5. Project structure
 
 ## 6. Results summary
