@@ -75,6 +75,88 @@ Use `uv run` to execute project commands inside this environment.
 
 ## 3. How to run
 
+Run all commands from the project root after completing installation.
+
+### 3.1 Reproduce training and evaluation
+
+Ensure the dataset is available at `datasets/mau_2025.csv`.
+
+First, register the project's Python environment as a notebook kernel
+once per environment:
+
+```bash
+uv run --locked python -m ipykernel install --sys-prefix --name mau-forest --display-name "Mau Forest (uv)"
+```
+
+Execute the complete notebook:
+
+```bash
+uv run --locked python -m nbconvert --to notebook --execute tree_loss_detection.ipynb --output tree_loss_detection_executed.ipynb --ExecutePreprocessor.kernel_name=mau-forest --ExecutePreprocessor.timeout=1800
+```
+
+The notebook performs data validation, EDA, spatial cross-validation,
+hyperparameter tuning, final evaluation, and example predictions.
+
+Outputs include:
+
+- `tree_loss_detection_executed.ipynb`: notebook with execution outputs.
+- `models/mau_tree_loss_pipeline.joblib`: fitted preprocessing and model.
+- `results/model_comparison.csv`: cross-validation comparison.
+- `results/test_metrics.csv`: final test metrics.
+- `results/test_confusion_matrix.csv`: final confusion matrix.
+- Candidate-model tuning results in `results/`.
+
+Rerunning the notebook replaces the saved model and generated result
+files. It also regenerates `requirements.txt` and `python_version.txt`.
+
+### 3.2 Generate predictions using the saved model
+
+```bash
+uv run --locked python run.py tests/valid_records.json --output results/predictions.json
+```
+
+The input file must contain a JSON list of observations, each containing
+the six required predictors.
+
+Predictions are printed in the terminal and saved to
+`results/predictions.json`.
+
+### 3.3 Start the FastAPI application
+
+```bash
+uv run --locked python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open:
+
+- Home: http://127.0.0.1:8000/
+- Health check: http://127.0.0.1:8000/health
+- Interactive API documentation: http://127.0.0.1:8000/docs
+
+The application loads the saved model when it starts.
+
+### 3.4 Start the Streamlit dashboard
+
+```bash
+uv run --locked python -m streamlit run dashboard/streamlit_app.py --server.port 8501
+```
+
+Open http://localhost:8501 to explore the sampled locations.
+
+The dashboard loads the saved model directly and can run independently
+of the FastAPI application.
+
+Press Ctrl+C in the relevant terminal to stop either application.
+Use separate terminals to run both simultaneously.
+
+### 3.5 Run the tests
+
+```bash
+uv run --locked python -m pytest tests -q
+```
+
+The terminal displays the test results and details of any failures.
+
 ## 4. API usage
 
 ## 5. Project structure
