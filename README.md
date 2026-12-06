@@ -289,7 +289,57 @@ Recorded response — HTTP 422:
 
 ## 5. Project structure
 
+| File or folder | Responsibility |
+|---|---|
+| `datasets/` | Contains the extracted dataset, `mau_2025.csv`. |
+| `mau_forest_2025_geemap_extraction.ipynb` | Extracts satellite measurements and reference labels using Earth Engine. |
+| `tree_loss_detection.ipynb` | Performs validation, EDA, model comparison, tuning, and evaluation. |
+| `src/preprocessing.py` | Defines `Preprocessor`, which builds feature-selection and optional scaling steps. |
+| `src/predictor.py` | Defines `Predictor`, which loads the saved pipeline, validates inputs, and generates predictions. |
+| `models/` | Stores the fitted pipeline. |
+| `results/` | Stores evaluation metrics, tuning results, predictions, and test output. |
+| `app/main.py` | Provides the FastAPI endpoints. |
+| `dashboard/streamlit_app.py` | Displays the interactive sampled-location map. |
+| `tests/` | Contains automated tests and example input records. |
+| `run.py` | Generates predictions from a JSON input file. |
+| `pyproject.toml` and `uv.lock` | Define dependencies and their locked versions. |
+
+The training notebook also defines two classes:
+- `ModelTrainer`: runs hyperparameter searches and stores the fitted search.
+- `ModelEvaluator`: calculates evaluation metrics and the confusion matrix.
+
 ## 6. Results summary
+
+Models were compared using three-fold geographic cross-validation,
+with mean F1 as the selection metric.
+
+| Model | Mean validation F1 | Selected settings |
+|---|---:|---|
+| Decision stump | 0.723 | max_depth=1; fixed baseline |
+| RBF SVM | 0.715 | C=1, gamma=0.01, class_weight=None |
+| Random forest | 0.714 | max_depth=10, min_samples_leaf=5, class_weight="balanced" |
+| Logistic regression | 0.699 | C=10, class_weight=None |
+
+The decision stump was selected. The small differences between models
+should be interpreted alongside the substantial variation across folds.
+
+### Final test performance
+
+The geographically held-out test set contained 2,042 observations,
+including 33 reference loss cells.
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 0.990 |
+| Precision | 0.724 |
+| Recall | 0.636 |
+| F1 | 0.677 |
+| ROC-AUC | 0.816 |
+| Average precision | 0.467 |
+
+The model detected 21 of 33 reference loss cells, missed 12, and
+produced 8 false alerts. High accuracy partly reflects the large
+proportion of no-loss observations.
 
 ## 7. Limitations
 
