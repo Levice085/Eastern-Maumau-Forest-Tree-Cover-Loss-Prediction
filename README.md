@@ -343,4 +343,23 @@ proportion of no-loss observations.
 
 ## 7. Limitations
 
-## 8. AI Use Statement
+- **Sampled coverage:** The map displays 5,000 sampled locations.
+  It does not provide complete forest coverage or estimates of total
+  tree-loss area.
+
+- **Detection errors:** The model missed 12 of the 33 reference loss
+  cells in the test set and produced 8 false alerts.
+
+- **Limited evaluation:** Only 33 test observations represented loss,
+  and performance varied across geographic validation folds.
+
+- **Reference uncertainty:** Hansen loss labels and the Dynamic World
+  tree-cover mask can contain errors and were not independently
+  verified through field observations.
+
+- **Temporal coverage:** The predictors use late-December observations.
+  Clouds and acquisition dates can leave some changes unobserved.
+  Performance in other years or forests has not been established.
+
+- **Responsible use:** Predictions should guide field verification.
+  They do not establish the cause or legality of tree-cover loss.
