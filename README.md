@@ -36,6 +36,43 @@ Binary classification at sampled locations; the map does not classify every loca
 
 ## 2. Installation
 
+The project uses Python 3.14 and uv for dependency management.
+The development environment used Python 3.14.7.
+
+### Prerequisites
+
+- Git
+- uv: https://docs.astral.sh/uv/getting-started/installation/
+
+### Download the project
+
+```bash
+git clone https://github.com/Levice085/Eastern-Maumau-Forest-Tree-Cover-Loss-Prediction.git
+cd Eastern-Maumau-Forest-Tree-Cover-Loss-Prediction
+```
+
+### Set up the environment
+
+Run these commands from the project root, which contains
+`pyproject.toml` and `uv.lock`:
+
+```bash
+uv python install 3.14
+uv sync --locked --python 3.14
+```
+
+This creates a `.venv` environment and installs the dependencies
+recorded in `uv.lock`.
+
+### Check the installation
+
+```bash
+uv run --locked python --version
+uv run --locked python -c "import pandas, sklearn, fastapi, streamlit; print('Dependencies imported successfully')"
+```
+
+Use `uv run` to execute project commands inside this environment.
+
 ## 3. How to run
 
 ## 4. API usage
