@@ -363,3 +363,24 @@ proportion of no-loss observations.
 
 - **Responsible use:** Predictions should guide field verification.
   They do not establish the cause or legality of tree-cover loss.
+
+## 8. AI Use Statement
+
+I used ChatGPT (OpenAI) for conceptual explanations, debugging, revising code, deployment guidance, and drafting
+and editing this README.
+
+Assistance covered Earth Engine data extraction, geographic splitting,
+preprocessing, class design, model training and evaluation, automated
+tests, the FastAPI interface, and the Streamlit dashboard.
+
+Typical requests included explaining geographic validation, diagnosing
+Python errors, structuring classes, and displaying sampled predictions
+on an interactive map.
+
+I adapted the suggestions, ran the project in my environment, corrected
+implementation errors, and checked prediction outputs, invalid-input
+handling, automated test results, and the deployed dashboard. The
+reported performance figures come from my recorded project runs.
+
+I am responsible for the submitted code, documentation, and interpretation
+of the results.
