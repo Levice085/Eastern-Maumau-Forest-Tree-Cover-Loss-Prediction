@@ -3,10 +3,12 @@
 [Open the interactive map](https://eastern-maumau-forest-tree-cover-loss-prediction-ig7kknofa5n6d.streamlit.app/)
 
 ## 1. Problem and dataset
-We are detecting the areas in Eastern Mau Forest that experienced tree loss in 2025. Conservation teams could use this results to perfrom inspections on areas that have experienced tree loss and confirm to ensure they save on time and resources to traverse an entire forest
+**Problem**
+
+Can Sentinel-2 measurements detect tree-cover loss during 2025 at locations that were likely covered by trees in the late 2024 in Eastern Mau Forest to help conversation treams prioritize areas for field verification?
 
 **Dataset**
-5,000 ground cells, with 6 predictors derived from Sentiel-2 measurements for 2024 and 2025.
+5,000 ground cells, with 6 predictors derived from Sentiel-2 measurements for late December 2024 and late December 2025.
 
 | Source | Purpose |
 |---|---|
@@ -15,8 +17,22 @@ We are detecting the areas in Eastern Mau Forest that experienced tree loss in 2
 | Cloud Score+ | Helps remove clouds and shadows; it is not a predictor. |
 | Dynamic World | Provisional late-2024 tree-cover mask; it is not a predictor. |
 
+**Predictors**
+
+- `NDVI_2024`: vegetation index for the 2024 baseline.
+- `NDVI_2025`: vegetation index for the 2025 follow-up.
+- `NDMI_2024`: mositure index for the 2024 baseline.
+- `NDMI_2025`: moisture index for 2025 follow-up.
+- `NIR_change`: near-infrared reflectance in 2025 - 2024.
+- `SWIR_change`: shortwave-infrared band 2 reflectance in 2025 - 2024
+
 **Target**
-`loss_2025`, where 0 means no reference loss detected and 1 means reference loss detected in 2025
+
+`loss_2025`, where 0 means no reference loss detected and 1 means reference loss detected in 2025.
+
+**Scope**
+
+Binary classification at sampled locations; the map does not classify every location across the forest.
 
 ## 2. Installation
 
